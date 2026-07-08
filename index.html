@@ -1,0 +1,171 @@
+<!-- ===================== index.html ===================== -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Векторные и скалярные величины</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <div class="split">
+
+        <!-- ──── ЛЕВАЯ ПОЛОВИНА: СКАЛЯРЫ ──── -->
+        <section class="half scalar-side">
+            <div class="half-header">
+                <h1>Скалярные</h1>
+                <span class="badge">только величина</span>
+            </div>
+            <div class="subtitle">Величины, которые полностью описываются числовым значением</div>
+
+            <div class="description">
+                <strong>Скаляр</strong> (от англ. <em>scalar</em>) — это физическая величина,
+                которая имеет только <strong>численное значение</strong> (модуль) и
+                <strong>не имеет направления</strong>. Скаляры складываются по правилам
+                обычной арифметики: <span class="op-6">2 + 3 = 5</span>, <span class="op-6">10 − 4 = 6</span>.
+            </div>
+
+            <h3 style="font-weight:500; font-size:1.1rem; opacity:0.7; margin-bottom:0.4rem;">📐 Примеры скалярных величин</h3>
+
+            <div class="examples-grid">
+                <div class="card"><span class="symbol">m</span><span class="name">Масса</span><span class="desc">[кг]</span></div>
+                <div class="card"><span class="symbol">T</span><span class="name">Температура</span><span class="desc">[К]</span></div>
+                <div class="card"><span class="symbol">t</span><span class="name">Время</span><span class="desc">[с]</span></div>
+                <div class="card"><span class="symbol">l</span><span class="name">Длина</span><span class="desc">[м]</span></div>
+                <div class="card"><span class="symbol">E</span><span class="name">Энергия</span><span class="desc">[Дж]</span></div>
+                <div class="card"><span class="symbol">P</span><span class="name">Мощность</span><span class="desc">[Вт]</span></div>
+                <div class="card"><span class="symbol">V</span><span class="name">Объём</span><span class="desc">[м³]</span></div>
+                <div class="card"><span class="symbol">ρ</span><span class="name">Плотность</span><span class="desc">[кг/м³]</span></div>
+            </div>
+
+            <div class="example-list">
+                <div class="example-tag"><span class="icon">🌡️</span><span class="text"><strong>Температура</strong> 25 °C — нет направления</span></div>
+                <div class="example-tag"><span class="icon">⏱️</span><span class="text"><strong>Время</strong> 10 с — просто число</span></div>
+                <div class="example-tag"><span class="icon">⚖️</span><span class="text"><strong>Масса</strong> 5 кг — только величина</span></div>
+                <div class="example-tag"><span class="icon">📏</span><span class="text"><strong>Длина</strong> 2 м — направление не важно</span></div>
+            </div>
+
+            <div style="padding-top:1rem; border-top:1px solid rgba(0,0,0,0.04); margin-top:0.5rem;">
+                <span style="opacity:0.3; font-size:0.85rem;">✧ Скаляры подчиняются обычной алгебре</span>
+            </div>
+        </section>
+
+        <!-- ──── ПРАВАЯ ПОЛОВИНА: ВЕКТОРЫ ──── -->
+        <section class="half vector-side">
+            <div class="half-header">
+                <h1>Векторные</h1>
+                <span class="badge">величина + направление</span>
+            </div>
+            <div class="subtitle">Величины, которые описываются числом и направлением в пространстве</div>
+
+            <div class="description">
+                <strong>Вектор</strong> — это физическая величина, которая характеризуется
+                <strong>числовым значением</strong> (модулем) и <strong>направлением</strong>
+                в пространстве. Векторы обозначают стрелками (например, <b>a</b>) и
+                складывают по особым правилам.
+            </div>
+
+            <h3 style="font-weight:500; font-size:1.1rem; opacity:0.7; margin-bottom:0.4rem;">🧭 Примеры векторных величин</h3>
+
+            <div class="examples-grid">
+                <div class="card"><span class="symbol">v</span><span class="name">Скорость</span><span class="desc">[м/с]</span></div>
+                <div class="card"><span class="symbol">F</span><span class="name">Сила</span><span class="desc">[Н]</span></div>
+                <div class="card"><span class="symbol">s</span><span class="name">Перемещение</span><span class="desc">[м]</span></div>
+                <div class="card"><span class="symbol">a</span><span class="name">Ускорение</span><span class="desc">[м/с²]</span></div>
+                <div class="card"><span class="symbol">p</span><span class="name">Импульс</span><span class="desc">[кг·м/с]</span></div>
+                <div class="card"><span class="symbol">M</span><span class="name">Момент силы</span><span class="desc">[Н·м]</span></div>
+            </div>
+
+            <div class="example-list">
+                <div class="example-tag"><span class="icon">🚗</span><span class="text"><strong>Скорость</strong> 60 км/ч на север</span></div>
+                <div class="example-tag"><span class="icon">💪</span><span class="text"><strong>Сила</strong> 10 Н вправо</span></div>
+                <div class="example-tag"><span class="icon">📍</span><span class="text"><strong>Перемещение</strong> 5 м вверх</span></div>
+                <div class="example-tag"><span class="icon">📈</span><span class="text"><strong>Ускорение</strong> 9.8 м/с² вниз</span></div>
+            </div>
+
+            <!-- ─── БЛОК СЛОЖЕНИЯ ВЕКТОРОВ ─── -->
+            <div class="vector-addition">
+                <h3><span>➕</span> Сложение векторов</h3>
+                <p style="margin-bottom:0.4rem;">
+                    Векторы складываются <strong>геометрически</strong>, а не арифметически.
+                    Результат — <strong>равнодействующий</strong> вектор.
+                </p>
+
+                <div class="addition-methods">
+                    <div class="method">
+                        <h4>Правило треугольника</h4>
+                        <p>
+                            Конец первого вектора совмещают с началом второго.
+                            Равнодействующая — от начала первого к концу второго.
+                        </p>
+                        <div class="formula">
+                            <span class="highlight">a</span> + <span class="highlight">b</span> = <span class="highlight">c</span>
+                        </div>
+                    </div>
+                    <div class="method">
+                        <h4>Правило параллелограмма</h4>
+                        <p>
+                            Векторы откладывают от одной точки. Строят параллелограмм.
+                            Диагональ — сумма векторов.
+                        </p>
+                        <div class="formula">
+                            <span class="highlight">a</span> + <span class="highlight">b</span> = <span class="highlight">c</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ─── Canvas основной доски ─── -->
+                <div class="canvas-wrapper">
+                    <canvas id="vectorCanvas" width="1000" height="900"></canvas>
+                    <div class="canvas-caption">
+                        <span>⬤ Перетащите <span style="color:#d35400;">оранжевую точку</span> (конец b) или <span style="color:#555;">серый круг</span> (вся группа)</span>
+                        <div class="btn-group">
+                            <button id="resetOriginBtn">Сбросить origin в (0,0)</button>
+                            <button id="centerOriginBtn">В центр</button>
+                        </div>
+                        <span><b style="color:#2c7a5e;">a</b> + <b style="color:#d35400;">b</b> = <b style="color:#2980b9;">c</b></span>
+                    </div>
+                </div>
+
+                <!-- ─── Реальные примеры ─── -->
+                <div class="real-examples">
+                    <p style="font-size:1.1rem; font-weight:600; margin-bottom:0.5rem;">📝 Примеры из реальных задач</p>
+
+                    <!-- Задача 1 -->
+                    <div class="task">
+                        <p class="condition"><strong>Задача 1.</strong> Лодка движется со скоростью 5 м/с относительно воды на север. Скорость течения реки 3 м/с на восток. Найдите результирующую скорость лодки.</p>
+                        <div class="diagram">
+                            <canvas id="task1Canvas" width="520" height="220"></canvas>
+                            <span class="caption">Сложение скоростей: лодка (север) + течение (восток)</span>
+                        </div>
+                        <p><strong>Решение:</strong> <span class="highlight-num">|v<sub>рез</sub>| = √(5² + 3²) = √34 ≈ 5.83 м/с</span></p>
+                    </div>
+
+                    <!-- Задача 2 -->
+                    <div class="task">
+                        <p class="condition"><strong>Задача 2.</strong> На тело действуют две силы: 6 Н направлена вверх, 8 Н направлена вправо. Найдите равнодействующую силу.</p>
+                        <div class="diagram">
+                            <canvas id="task2Canvas" width="520" height="220"></canvas>
+                            <span class="caption">Сложение сил под прямым углом: 6 Н и 8 Н → 10 Н</span>
+                        </div>
+                        <p><strong>Решение:</strong> <span class="highlight-num">|F| = √(6² + 8²) = √100 = 10 Н</span></p>
+                    </div>
+
+                    <p style="margin-top:0.8rem;"><strong>⚠️ Разница модулей:</strong> <span class="diff">|a| + |b| ≠ |a+b|</span>.<br>
+                        В примере с силами: 6 + 8 = 14, но <span class="highlight-num">|F| = 10</span>. Сложение векторов <strong>не</strong> равно сложению их длин!</p>
+                </div>
+            </div>
+
+            <div style="margin-top:0.8rem; display:flex; gap:1.5rem; flex-wrap:wrap; font-size:0.9rem; opacity:0.4; border-top:1px solid rgba(0,0,0,0.04); padding-top:0.8rem;">
+                <span>✧ Коммутативность: a + b = b + a</span>
+                <span>✧ Ассоциативность: (a + b) + c = a + (b + c)</span>
+            </div>
+        </section>
+
+        <div class="divider-line"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

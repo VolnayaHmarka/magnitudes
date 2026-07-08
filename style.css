@@ -1,0 +1,561 @@
+/* ===================== style.css ===================== */
+/* ─── Сброс и база (светлая тема) ─── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: stretch;
+    background: #f5f2ed;
+    color: #1e2a3a;
+    line-height: 1.6;
+}
+
+.split {
+    display: flex;
+    flex: 1;
+    min-height: 100vh;
+}
+
+.half {
+    flex: 1;
+    padding: 2.5rem 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow-y: auto;
+    position: relative;
+    transition: background 0.3s;
+}
+
+.half::-webkit-scrollbar {
+    width: 5px;
+}
+.half::-webkit-scrollbar-track {
+    background: transparent;
+}
+.half::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: rgba(0,0,0,0.1);
+}
+
+/* ─── Левая половина — скаляры (пастельный мятный) ─── */
+.scalar-side {
+    background: #e6f3ed;
+    border-right: 1px solid #b8d9c9;
+}
+.scalar-side .badge {
+    background: rgba(44, 122, 94, 0.12);
+    color: #2c7a5e;
+    border: 1px solid rgba(44, 122, 94, 0.2);
+}
+.scalar-side .example-tag {
+    background: rgba(255,255,255,0.4);
+    border-left: 3px solid #2c7a5e;
+}
+.scalar-side .example-tag strong {
+    color: #2c7a5e;
+}
+.scalar-side .card {
+    background: rgba(255,255,255,0.55);
+    border: 1px solid rgba(44, 122, 94, 0.08);
+}
+.scalar-side .card:hover {
+    background: rgba(255,255,255,0.75);
+    border-color: rgba(44, 122, 94, 0.25);
+}
+.scalar-side .half-header h1 {
+    color: #1f6d51;
+}
+.scalar-side .subtitle {
+    color: #2c7a5e;
+    border-color: #2c7a5e;
+}
+
+/* ─── Правая половина — векторы (пастельный персиковый) ─── */
+.vector-side {
+    background: #fef0e6;
+    border-left: 1px solid #fad5be;
+}
+.vector-side .badge {
+    background: rgba(199, 107, 58, 0.12);
+    color: #a85932;
+    border: 1px solid rgba(199, 107, 58, 0.2);
+}
+.vector-side .example-tag {
+    background: rgba(255,255,255,0.4);
+    border-left: 3px solid #c76b3a;
+}
+.vector-side .example-tag strong {
+    color: #c76b3a;
+}
+.vector-side .card {
+    background: rgba(255,255,255,0.55);
+    border: 1px solid rgba(199, 107, 58, 0.08);
+}
+.vector-side .card:hover {
+    background: rgba(255,255,255,0.75);
+    border-color: rgba(199, 107, 58, 0.25);
+}
+.vector-side .half-header h1 {
+    color: #b85e31;
+}
+.vector-side .subtitle {
+    color: #c76b3a;
+    border-color: #c76b3a;
+}
+
+/* ─── Общие стили ─── */
+.half-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.2rem;
+    flex-wrap: wrap;
+}
+
+.half-header h1 {
+    font-size: 2.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.badge {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.3rem 1.2rem;
+    border-radius: 100px;
+    background: rgba(0,0,0,0.03);
+    color: #3a4a5a;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    opacity: 0.8;
+    margin-bottom: 1.2rem;
+    border-left: 3px solid currentColor;
+    padding-left: 1rem;
+}
+
+.description {
+    font-size: 1.05rem;
+    opacity: 0.9;
+    margin-bottom: 1.5rem;
+    max-width: 90%;
+}
+
+/* ─── Карточки примеров ─── */
+.examples-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 0.8rem;
+    margin: 0.6rem 0 0.8rem 0;
+}
+
+.card {
+    padding: 0.6rem 0.4rem;
+    border-radius: 14px;
+    backdrop-filter: blur(2px);
+    transition: all 0.25s ease;
+    cursor: default;
+    text-align: center;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.card .symbol {
+    display: block;
+    font-size: 2.2rem;
+    font-weight: 600;
+    line-height: 1.2;
+    opacity: 0.9;
+}
+.card .name {
+    font-weight: 500;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    margin: 0.2rem 0;
+}
+.card .desc {
+    font-size: 1rem;
+    opacity: 0.5;
+    margin-top: 0.1rem;
+    font-weight: 400;
+}
+
+/* ─── Примеры с тегами ─── */
+.example-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0.6rem 0 0.8rem 0;
+}
+
+.example-tag {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.3);
+    transition: background 0.2s;
+    border-left: 3px solid;
+}
+.example-tag:hover {
+    background: rgba(255,255,255,0.5);
+}
+.example-tag .icon {
+    font-size: 1.4rem;
+    line-height: 1;
+    width: 2.2rem;
+    text-align: center;
+    flex-shrink: 0;
+}
+.example-tag .text {
+    font-size: 1rem;
+    word-break: break-word;
+}
+.example-tag .text strong {
+    font-weight: 600;
+    margin-right: 0.3rem;
+}
+.example-tag .text small {
+    opacity: 0.5;
+    font-size: 0.85rem;
+    margin-left: 0.4rem;
+}
+
+/* ─── Блок сложения векторов ─── */
+.vector-addition {
+    margin-top: 1.2rem;
+    padding: 1.5rem 1.8rem 1.8rem;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.5);
+    border: 1px solid rgba(199, 107, 58, 0.15);
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+.vector-addition::before {
+    content: '➕';
+    position: absolute;
+    top: -12px;
+    right: 12px;
+    font-size: 4rem;
+    opacity: 0.06;
+    transform: rotate(10deg);
+}
+.vector-addition h3 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #1e2a3a;
+    margin-bottom: 0.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.vector-addition h3 span {
+    font-size: 1.8rem;
+}
+
+.vector-addition p {
+    color: #1e2a3a;
+    opacity: 0.9;
+    font-size: 1.05rem;
+}
+
+.addition-methods {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 0.6rem 0 1rem;
+}
+@media (max-width: 700px) {
+    .addition-methods {
+        grid-template-columns: 1fr;
+    }
+}
+
+.method {
+    background: rgba(255,255,255,0.6);
+    border-radius: 12px;
+    padding: 0.7rem 1rem;
+    border: 1px solid rgba(0,0,0,0.06);
+}
+.method h4 {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #1e2a3a;
+    opacity: 0.6;
+    margin-bottom: 0.2rem;
+}
+.method p {
+    font-size: 0.95rem;
+    color: #1e2a3a;
+    opacity: 0.85;
+    margin-bottom: 0.2rem;
+}
+.method .highlight {
+    color: #b85e31;
+    font-weight: 600;
+}
+.method .formula {
+    font-size: 0.95rem;
+    color: #1e2a3a;
+    opacity: 0.6;
+    margin-top: 0.2rem;
+}
+
+/* ─── Canvas основной доски ─── */
+.canvas-wrapper {
+    margin-top: 0.5rem;
+    background: rgba(255,255,255,0.4);
+    border-radius: 14px;
+    padding: 0.6rem;
+    border: 1px solid rgba(199, 107, 58, 0.08);
+}
+.canvas-wrapper canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1000 / 900;
+    border-radius: 10px;
+    background: #fcfaf7;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.02);
+    cursor: pointer;
+    touch-action: none;
+}
+.canvas-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1rem;
+    opacity: 0.6;
+    padding: 0.6rem 0.2rem 0;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    color: #1e2a3a;
+}
+.canvas-caption .btn-group {
+    display: flex;
+    gap: 0.6rem;
+}
+.canvas-caption .btn-group button {
+    background: rgba(0,0,0,0.06);
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 6px;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #1e2a3a;
+    font-weight: 500;
+}
+.canvas-caption .btn-group button:hover {
+    background: rgba(0,0,0,0.12);
+    border-color: rgba(0,0,0,0.2);
+}
+.canvas-caption .btn-group button:active {
+    transform: scale(0.95);
+}
+
+/* ─── Реальные примеры ─── */
+.real-examples {
+    margin-top: 1.2rem;
+    padding: 1rem 1.5rem;
+    background: rgba(255,255,255,0.5);
+    border-radius: 12px;
+    border-left: 4px solid #c76b3a;
+}
+.real-examples .task {
+    margin: 1.2rem 0 0.8rem;
+    padding: 0.8rem 1rem;
+    background: rgba(255,255,255,0.3);
+    border-radius: 10px;
+}
+.real-examples .task:first-child {
+    margin-top: 0;
+}
+.real-examples .task p {
+    font-size: 1rem;
+    color: #1e2a3a;
+    opacity: 0.9;
+    margin-bottom: 0.3rem;
+}
+.real-examples .task .condition {
+    font-weight: 500;
+    color: #1e2a3a;
+}
+.real-examples .task .diagram {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin: 0.5rem 0 0.2rem;
+    background: rgba(255,255,255,0.2);
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+}
+.real-examples .task .diagram canvas {
+    display: block;
+    border-radius: 6px;
+    background: #faf8f5;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    width: 520px;
+    height: 220px;
+}
+.real-examples .task .diagram .caption {
+    font-size: 0.95rem;
+    opacity: 0.8;
+}
+.real-examples .highlight-num {
+    color: #b85e31;
+    font-weight: 600;
+}
+.real-examples .diff {
+    color: #c76b3a;
+    font-weight: 600;
+}
+
+/* ─── Разделитель ─── */
+.divider-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.04), transparent);
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+/* ─── Адаптив ─── */
+@media (max-width: 900px) {
+    .split {
+        flex-direction: column;
+        min-height: 100vh;
+    }
+    .half {
+        padding: 2rem 1.5rem 2rem;
+        min-height: 50vh;
+        border-right: none !important;
+        border-left: none !important;
+    }
+    .scalar-side {
+        border-bottom: 1px solid #b8d9c9;
+    }
+    .vector-side {
+        border-top: 1px solid #fad5be;
+    }
+    .divider-line {
+        display: none;
+    }
+    .description {
+        max-width: 100%;
+    }
+    .half-header h1 {
+        font-size: 2rem;
+    }
+    .examples-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .half {
+        padding: 1.5rem 1rem 2rem;
+    }
+    .half-header h1 {
+        font-size: 1.8rem;
+    }
+    .examples-grid {
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+        gap: 0.5rem;
+    }
+    .card {
+        padding: 0.4rem 0.2rem;
+        min-height: 70px;
+    }
+    .card .symbol {
+        font-size: 1.8rem;
+    }
+    .card .name {
+        font-size: 0.85rem;
+    }
+    .card .desc {
+        font-size: 0.85rem;
+    }
+    .example-tag {
+        padding: 0.4rem 0.8rem;
+        gap: 0.6rem;
+    }
+    .example-tag .text {
+        font-size: 0.9rem;
+    }
+    .vector-addition {
+        padding: 1rem;
+    }
+    .canvas-wrapper {
+        padding: 0.3rem;
+    }
+    .real-examples .task .diagram {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .real-examples .task .diagram canvas {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 520 / 220;
+    }
+    .canvas-caption {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.4rem;
+    }
+    .canvas-caption .btn-group {
+        justify-content: center;
+    }
+}
+
+.half {
+    animation: fadeSlide 0.6s ease both;
+}
+.scalar-side {
+    animation-delay: 0.05s;
+}
+.vector-side {
+    animation-delay: 0.2s;
+}
+
+@keyframes fadeSlide {
+    0% {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mt-1 { margin-top: 0.5rem; }
+.op-6 { opacity: 0.6; }
